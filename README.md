@@ -1,69 +1,55 @@
-# React + TypeScript + Vite
+Here’s a polished, full README with **tech stack, benefits, and instructions** included:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+# Nordic Book List Plugin
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This WordPress plugin displays a dynamic book list using a React application and wordpress api.
+## Technology Stack
 
-## Expanding the ESLint configuration
+* **React** – modern, fast, component-based UI.
+* **Vite** – lightning-fast build tool and development server.
+* **Tailwind CSS** – utility-first CSS framework for easy styling.
+* **WordPress Shortcodes** – easy integration into pages or posts.
+* **REST API** – plugin fetches book data via WordPress REST endpoints.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Benefits
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* **Dynamic and interactive** – users can interact with the book list without page reloads.
+* **Modern front-end** – uses React and Tailwind CSS for a clean and responsive UI.
+* **Easy to install** – simple copy-paste into WordPress plugins folder and activate.
+* **Shortcode-friendly** – can be added to any page or post using `[book-list-root]`.
+* **Flexible for developers** – easy to update React code and rebuild the plugin assets.
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Copy the **plugin folder** into your WordPress `wp-content/plugins` directory.
+2. Activate the plugin from the WordPress admin panel.
+
+## Usage
+
+1. Create a new page in WordPress.
+2. Insert the following shortcode into the page content:
+
+```
+[book-list-root]
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The React app will render the book list on that page.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Developer / Build Instructions
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+To update the plugin with new React code:
+
+1. Make your changes in the `src` folder (React code).
+2. Run the Vite build:
+
+```bash
+npm install      # if dependencies are not installed
+npm run build    # build the React app
 ```
+
+3. Copy the generated `dist/assets` folder **next to the main PHP plugin file**.
+
+    * This ensures WordPress can enqueue the updated JS and CSS files.
+
