@@ -3,7 +3,9 @@ import { useForm } from 'react-hook-form';
 
 type Book = { id: number; title: string; author: string; published_year: number };
 type FormData = { title: string; author: string; published_year: number };
-
+const BookListSettings={
+    restUrl:"http://localhost/mrzlab/wp-json/book-list/v1/books",
+    nonce:"5552b45618"}
 const App: React.FC = () => {
     const [books, setBooks] = useState<Book[]>([]);
     const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
