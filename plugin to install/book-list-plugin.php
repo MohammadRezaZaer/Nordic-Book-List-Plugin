@@ -86,13 +86,7 @@ function mrz_nordic_add_book($req) {
  */
 add_shortcode('book_list', 'mrz_nordic_shortcode');
 function mrz_nordic_shortcode() {
-	// enqueue compiled assets
-	wp_enqueue_style(
-		'mrz-nordic-tailwind',
-		BOOK_LIST_PLUGIN_URL . 'dist/assets/index.css',
-		[],
-		BOOK_LIST_PLUGIN_VERSION
-	);
+
 
 	wp_enqueue_script(
 		'mrz-nordic-react',
