@@ -114,10 +114,10 @@ function mrz_nordic_shortcode() {
 	return '<div id="book-list-root"></div>';
 }
 
-add_action( 'rest_api_init', function() {
-	remove_filter(
-		'rest_authentication_errors',
-		'rest_cookie_check_errors',
-		100
-	);
-}, 0 );
+//add_action( 'rest_api_init', function() {
+//	remove_filter(
+//		'rest_authentication_errors',
+//		'rest_cookie_check_errors',
+//		100
+//	);
+//}, 0 );
