@@ -87,13 +87,13 @@ function mrz_nordic_add_book($req) {
 add_shortcode('book_list', 'mrz_nordic_shortcode');
 function mrz_nordic_shortcode() {
     // enqueue compiled assets
-    wp_enqueue_style('blp-tailwind', BOOK_LIST_PLUGIN_URL . 'dist/assets/index.css', [], BOOK_LIST_PLUGIN_VERSION);
-    wp_enqueue_script('blp-react', BOOK_LIST_PLUGIN_URL . 'dist/assets/index.js',
+    wp_enqueue_style('mrz-nordic-tailwind', BOOK_LIST_PLUGIN_URL . 'dist/assets/index.css', [], BOOK_LIST_PLUGIN_VERSION);
+    wp_enqueue_script('mrz-nordic-react', BOOK_LIST_PLUGIN_URL . 'dist/assets/index.js',
         ['wp-element'], BOOK_LIST_PLUGIN_VERSION, true
     );
 
     // pass Rest URL & nonce to the JS
-    wp_localize_script('blp-react', 'BookListSettings', [
+    wp_localize_script('mrz-nordic-react', 'BookListSettings', [
         'restUrl' => esc_url_raw(rest_url('book-list/v1/books')),
         'nonce'   => wp_create_nonce('wp_rest'),
     ]);
