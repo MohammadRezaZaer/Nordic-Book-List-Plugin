@@ -18,8 +18,9 @@ export default defineConfig({
     outDir: path.resolve(__dirname, 'dist/assets'),
     emptyOutDir: true,
     rollupOptions: {
-      input: path.resolve(__dirname, 'src/index.tsx'),
-      output: { entryFileNames: 'index.js', assetFileNames: 'index.css' }
+
+      input: path.resolve(__dirname, 'src/main.tsx'),
+      output: { format: 'iife',entryFileNames: 'index.js', assetFileNames: 'index.css' }
     }
   }
 })

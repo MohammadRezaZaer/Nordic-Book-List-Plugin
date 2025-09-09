@@ -27,9 +27,9 @@ const ReactQueryDevtoolsProduction = lazy(() =>
         (d) => ({ default: d.ReactQueryDevtools }),
     ),
 );
-const BookListSettings={
-    restUrl:"http://localhost/mrzlab/wp-json/book-list/v1/books",
-    nonce:"5552b45618"}
+// const BookListSettings={
+//     restUrl:"http://localhost/mrzlab/wp-json/book-list/v1/books",
+//     nonce:"5552b45618"}
 const queryClient = new QueryClient();
 
 // Book type
